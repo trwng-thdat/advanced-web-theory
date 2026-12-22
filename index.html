@@ -9,25 +9,25 @@
 <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
 :root{
-  --bg:#f6f5f1; --surface:#ffffff; --surface-2:#efeee8; --text:#1c1f1d; --muted:#5d6560; --border:#e0ded6;
-  --primary:#0f6b62; --primary-soft:#dcefea; --accent:#a8550a; --accent-soft:#fbeedd;
-  --ok:#1b7a3d; --ok-soft:#e1f3e6; --bad:#b4281b; --bad-soft:#fbe5e1; --info:#2457b8; --info-soft:#e4ecfb;
-  --code-bg:#f1efe9; --shadow:0 1px 2px rgba(0,0,0,.05);
-  --sidebar:290px;
+  --bg:#ffffff; --surface:#ffffff; --surface-2:#f2f2f2; --text:#111111; --muted:#555555; --border:#d9d9d9;
+  --primary:#111111; --primary-soft:#efefef; --accent:#111111; --accent-soft:#e6e6e6;
+  --ok:#111111; --ok-soft:#f2f2f2; --bad:#111111; --bad-soft:#e9e9e9; --info:#111111; --info-soft:#efefef;
+  --code-bg:#f4f4f4; --shadow:none;
+  --sidebar:300px;
 }
 @media (prefers-color-scheme: dark){
   :root:not([data-theme="light"]){
-    --bg:#121514; --surface:#1a1e1c; --surface-2:#222725; --text:#e8ebe9; --muted:#9aa49f; --border:#2e3431;
-    --primary:#5cc4b5; --primary-soft:#173430; --accent:#f0a35b; --accent-soft:#3a2a18;
-    --ok:#6fd08f; --ok-soft:#173222; --bad:#f08a7e; --bad-soft:#3a1d19; --info:#8db2f5; --info-soft:#1b2740;
-    --code-bg:#151917; --shadow:none;
+    --bg:#000000; --surface:#0d0d0d; --surface-2:#1a1a1a; --text:#f2f2f2; --muted:#a6a6a6; --border:#2e2e2e;
+    --primary:#ffffff; --primary-soft:#1f1f1f; --accent:#ffffff; --accent-soft:#262626;
+    --ok:#ffffff; --ok-soft:#141414; --bad:#ffffff; --bad-soft:#222222; --info:#ffffff; --info-soft:#1c1c1c;
+    --code-bg:#121212; --shadow:none;
   }
 }
 :root[data-theme="dark"]{
-  --bg:#121514; --surface:#1a1e1c; --surface-2:#222725; --text:#e8ebe9; --muted:#9aa49f; --border:#2e3431;
-  --primary:#5cc4b5; --primary-soft:#173430; --accent:#f0a35b; --accent-soft:#3a2a18;
-  --ok:#6fd08f; --ok-soft:#173222; --bad:#f08a7e; --bad-soft:#3a1d19; --info:#8db2f5; --info-soft:#1b2740;
-  --code-bg:#151917; --shadow:none;
+  --bg:#000000; --surface:#0d0d0d; --surface-2:#1a1a1a; --text:#f2f2f2; --muted:#a6a6a6; --border:#2e2e2e;
+  --primary:#ffffff; --primary-soft:#1f1f1f; --accent:#ffffff; --accent-soft:#262626;
+  --ok:#ffffff; --ok-soft:#141414; --bad:#ffffff; --bad-soft:#222222; --info:#ffffff; --info-soft:#1c1c1c;
+  --code-bg:#121212; --shadow:none;
 }
 *{box-sizing:border-box}
 html{scroll-behavior:smooth;scroll-padding-top:16px}
@@ -45,7 +45,7 @@ th{background:var(--surface-2);font-weight:600}
 /* layout */
 .layout{display:flex;min-height:100vh}
 aside{position:sticky;top:0;height:100vh;width:var(--sidebar);flex:none;overflow-y:auto;background:var(--surface);border-right:1px solid var(--border);padding:18px 14px 40px}
-main{flex:1;min-width:0;padding:28px 40px 120px;max-width:980px}
+main{flex:1;min-width:0;padding:32px 56px 120px;max-width:1400px;margin:0 auto}
 .brand{font-weight:700;font-size:1.05rem;margin:0 0 2px}
 .brand-sub{color:var(--muted);font-size:.82rem;margin:0 0 14px}
 .search{width:100%;padding:9px 12px;border:1px solid var(--border);border-radius:8px;background:var(--bg);color:var(--text);font:inherit;font-size:.9rem}
@@ -84,8 +84,8 @@ nav a.done .dot{background:var(--ok);border-color:var(--ok)}
 .t-exam{background:var(--ok-soft);color:var(--ok)}
 .trade{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:8px 0}
 .trade>div{border-radius:10px;padding:10px 14px;font-size:.93em}
-.pro{background:var(--ok-soft)}
-.con{background:var(--bad-soft)}
+.pro{background:var(--ok-soft);border:1px solid var(--border)}
+.con{background:var(--bad-soft);border:1px dashed var(--muted)}
 .pro b{color:var(--ok)} .con b{color:var(--bad)}
 .trade ul{margin:4px 0 0;padding-left:18px}
 .exam{border:1.5px dashed var(--ok);border-radius:10px;padding:10px 14px;margin:10px 0;background:var(--surface)}
@@ -131,7 +131,7 @@ details.quiz .ans{padding:10px 14px}
   <div class="tools">
     <button class="btn" id="openAll">Mở hết đáp án</button>
     <button class="btn" id="closeAll">Đóng hết</button>
-    <button class="btn" id="theme">Đổi giao diện</button>
+    <button class="btn" id="theme">◐ Đen / Trắng</button>
   </div>
   <nav id="toc"></nav>
 </aside>
