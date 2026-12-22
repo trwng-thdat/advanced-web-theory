@@ -62,6 +62,7 @@ nav a.done .dot{background:var(--ok);border-color:var(--ok)}
 .btn{border:1px solid var(--border);background:var(--surface);color:var(--text);border-radius:7px;padding:6px 10px;font:inherit;font-size:.8rem;cursor:pointer}
 .btn:hover{background:var(--surface-2)}
 .menu-btn{display:none}
+.close-btn{display:none;position:absolute;top:12px;right:12px;width:34px;height:34px;padding:0;font-size:1.1rem;line-height:1;align-items:center;justify-content:center}
 
 /* content */
 .hero{background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:24px 26px;margin-bottom:28px;box-shadow:var(--shadow)}
@@ -113,6 +114,8 @@ details.quiz .ans{padding:10px 14px}
 @media (max-width:900px){
   aside{position:fixed;z-index:20;left:0;top:0;transform:translateX(-100%);transition:transform .25s;box-shadow:0 0 30px rgba(0,0,0,.25)}
   aside.open{transform:none}
+  .close-btn{display:inline-flex}
+  .brand{padding-right:44px}
   main{padding:16px 16px 100px}
   .menu-btn{display:inline-block;position:sticky;top:10px;z-index:10;margin-bottom:10px;background:var(--surface)}
   .trade{grid-template-columns:1fr}
@@ -124,6 +127,7 @@ details.quiz .ans{padding:10px 14px}
 <body>
 <div class="layout">
 <aside id="sidebar">
+  <button class="btn close-btn" id="closeMenu" aria-label="Đóng mục lục">✕</button>
   <p class="brand">Ôn thi Web nâng cao</p>
   <p class="brand-sub">CSC13114 · 23KTPM1 · Tự luận 60'</p>
   <input class="search" id="q" type="search" placeholder="Tìm chủ đề… (vd: idempotent, SLO)">
@@ -1282,6 +1286,11 @@ CURSOR "lấy các đơn sau đơn 8" → 7, 6, 5, 4, 3 → không trùng.</div>
   var side = document.getElementById('sidebar');
   document.getElementById('menu').onclick = function(){ side.classList.toggle('open'); };
   toc.addEventListener('click', function(e){ if (e.target.closest('a')) side.classList.remove('open'); });
+  document.getElementById('closeMenu').onclick = function(){ side.classList.remove('open'); };
+  document.addEventListener('keydown', function(e){ if (e.key === 'Escape') side.classList.remove('open'); });
+  document.addEventListener('click', function(e){
+    if (side.classList.contains('open') && !side.contains(e.target) && !e.target.closest('#menu')) side.classList.remove('open');
+  });
 
   // Active link on scroll
   if ('IntersectionObserver' in window) {
